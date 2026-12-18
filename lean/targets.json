@@ -15,9 +15,9 @@
       "state": "preparing",
       "target_digest": "244bc96f5372e327810d80cdf55443d563798c093997d34188a74137d1c08821",
       "source": {
-        "revision": "bbbfb4d60b4d39fa1877e14ba114d1abb7bbb33e",
+        "revision": "22b8a759f5e4dff01cad99b1c9677a81e1123ab6",
         "path": "README.md",
-        "sha256": "51229e46980e50d7377baa62ccc175775debca50bcb2715b786a92bd093bfa0a",
+        "sha256": "1f6b6ccf344bf2b15ef181ba2bc4301a67d73bb0a9b4a643e8c7f99b12855cbb",
         "authors": [
           "David Altizio"
         ],
