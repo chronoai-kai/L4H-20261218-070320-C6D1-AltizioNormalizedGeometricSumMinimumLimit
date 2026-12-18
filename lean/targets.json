@@ -12,18 +12,6 @@
   "targets": {
     "proposition": {
       "kind": "open-question",
-      "state": "preparing",
-      "target_digest": "244bc96f5372e327810d80cdf55443d563798c093997d34188a74137d1c08821",
-      "source": {
-        "revision": "22b8a759f5e4dff01cad99b1c9677a81e1123ab6",
-        "path": "README.md",
-        "sha256": "1f6b6ccf344bf2b15ef181ba2bc4301a67d73bb0a9b4a643e8c7f99b12855cbb",
-        "authors": [
-          "David Altizio"
-        ],
-        "locator": "Zeros of Stern polynomials in the complex plane, arXiv:2511.03847v1, Section 4.3, Remark 4, printed and PDF page 20. The sentence beginning “numerical evidence suggests”.",
-        "prior_credit": "David Altizio stated the asymptotic prediction in 2025. Trureturing contributors formalized the unnormalized uniform lower bound recorded in 8E5C and the classification of lengths five, six, and seven recorded in 822D."
-      },
       "reading": {
         "en": {
           "statement": "Prove that the minimum of the modulus of the normalized sum converges to $2\\pi$ as $n$ tends to infinity through the positive integers.\n\n$$\n\\lim_{n\\to\\infty}\\min_{z\\in\\mathcal{B}}\\left|\\frac{G_n(z)}{z}\\right|=2\\pi.\n$$",
@@ -35,7 +23,43 @@
           "title": "Altizio 关于闭圆盘上归一化几何和模长的最小值极限",
           "value": "该命题确定了整个闭圆盘上归一化几何和模长的最小值极限。证明需要给出最小值的渐近下界，并在圆盘上找到使模长趋于同一常数的取点。"
         }
-      }
+      },
+      "review": {
+        "boundary_cases": "The weak inequality includes the full circle as well as the interior. In particular z=1 is included and the finite sum equals n there, giving normalized magnitude n. The disk excludes z=0, so the quotient has no exceptional totalized-division case. The added natural index zero is immaterial at atTop.",
+        "correspondence": {
+          "conclusion": "Filter.Tendsto at Filter.atTop to nhds (2 * Real.pi) asserts the entire real sequence of attained minima tends to two times π. The neighborhoods filter gives the ordinary epsilon definition of convergence, with a bound after which every length is close to that value.",
+          "correspondence": "The witness z=2 belongs to the disk, every point satisfies 1≤|z|≤3 by the triangle inequality, and the disk is closed and bounded in ℂ. At fixed n the finite sum is a polynomial, so its quotient by the nonvanishing z and the complex norm are continuous on the disk. The set of real values is therefore nonempty and compact, hence bounded below and contains its infimum. Thus the real sInf in the exact target equals the attained minimum, including when n=0. The source defines n for positive integers on page 4. Filter.atTop on ℕ is eventual membership in every natural tail, so the finite initial index zero has no effect on convergence. The zero-length sum is zero and its image minimum exists as well.",
+          "definitions": "Page 4, Section 2, Notation, assigns the finite polynomial to positive lengths. HTML #S2.Ex1.m1 has alttext “(\\lambda)_{n}\\coloneqq 1+\\lambda+\\cdots+\\lambda^{n-1}=\\frac{\\lambda^{n}-1}{\\lambda-1}\\in\\mathbb{Z}[\\lambda].” The following sentence has the math alttext “(1)_{n}=n”. Renaming λ to z and using G_n for (z)_n preserves it exactly. Page 9, Section 3, the display after Theorem 5, defines B. HTML #S3.Ex10.m1 has alttext “\\mathcal{B}\\coloneqq B_{1}[2]=\\{\\left|w-2\\right|\\leq 1\\},”. The README in each language uses these same definitions. Finset.range n enumerates precisely the exponents zero through n minus one, and the norm on ℂ is absolute modulus.",
+          "hypotheses": "The only source domains are positive integer lengths and complex points in the closed disk. The Lean function on ℕ, taken at atTop, implements the positive integer tail. The existential ranges over all complex points satisfying the exact weak inequality and defines their real normalized modulus values. Compactness and nonvanishing of z follow from the disk itself.",
+          "reviewer": "site-review-rvlni9jbdRST5k4bEth7EcgZiwX-RkTTowqUN6dm1dM",
+          "scope": "8E5C is the proved universal unnormalized inequality from Remark 3(2), page 19, for each positive n and every z in B. Its named detail.en.json records the prior solution D5.S3.Zeros.AltizioStrongDiskBound.result at trureturing revision 6f15197a76bdfa4c5c7527834a3473a82aabbc8c and an accepted proof. For large n this bound alone gives a normalized lower bound of 2π/3 on the whole disk because |z|≤3. It supplies neither the claimed normalized limiting value nor its upper approximation. 822D is the proved classification from Remark 4, page 20, of the positive lengths for which |G_n(z)|≥n|z| holds at every disk point. Its named detail.en.json records D5.S3.Zeros.AltizioGeometricSumDisk.result at revision 60e05b8f00446405fcf3d4251896a4c004852ef7 and an accepted proof. The classification establishes that the normalized minimum equals n at lengths 5, 6 and 7 (use z=1 for the opposite bound), and is strictly below n at every other positive length. That conclusion gives no convergence to a specified finite constant. These are separate source claims and recorded proof scopes. Credit for their formalizations belongs to the Trureturing contributors as recorded, and both detail records identify loning as the accepted proof contributor. The reviewed limit is the middle sentence of Remark 4, attributed to David Altizio, and remains a distinct proof obligation in this review. No logical independence theorem or current global proof status is inferred.",
+          "source_statement": "David Altizio, Zeros of Stern polynomials in the complex plane, arXiv:2511.03847v1 (2025), Section 4.3, Remark 4, printed and PDF page 20. The exact HTML paragraph #Thmremark4.p1.1 has the contiguous wording “numerical evidence suggests that the value”, followed by MathML #Thmremark4.p1.m3 with alttext “\\min_{z\\in B}\\left|\\tfrac{(z)_{n}}{z}\\right|”, the word “approaches”, #Thmremark4.p1.m4 with alttext “2\\pi”, the word “as”, and #Thmremark4.p1.m5 with alttext “n\\to\\infty”. The PDF and Altizio-18-20.txt agree, and the HTML preserves both modulus bars and the fraction that are difficult to read in extracted PDF text. The English and Chinese README statement displays give the same entire limiting equality. “Prove” and “证明” express the task of settling this prediction."
+        },
+        "dependencies": "The statement uses Mathlib alone. The mathematical correspondence uses finite polynomial continuity, continuity of complex division away from zero, continuity of the norm, compactness of a closed bounded disk in the complex plane, and the minimum value property for a nonempty compact set of real numbers. None adds an assumption to the source. Neither related problem appears in the target's imports or proposition.",
+        "domains": "Lengths n are natural numbers in the target and positive integers eventually, points z are arbitrary complex numbers constrained to the closed disk centered at 2 with radius 1, and x and the limit lie in ℝ.",
+        "evidence": {
+          "audit_sha256": "50436a1ae310678b02faba0532b580e7b07fc7140d4ef1cf513254e2121b0e33",
+          "owner_pull_request": 1,
+          "proposal_sha256": "5d9f9697cc8820bf578d11fda6d7a7c02f1c188c7a32452bedc94d9579d9a5a4"
+        },
+        "nonvacuity": "The witness z=2 belongs to the disk, every point satisfies 1≤|z|≤3 by the triangle inequality, and the disk is closed and bounded in ℂ. At fixed n the finite sum is a polynomial, so its quotient by the nonvanishing z and the complex norm are continuous on the disk. The set of real values is therefore nonempty and compact, hence bounded below and contains its infimum. Thus the real sInf in the exact target equals the attained minimum, including when n=0.",
+        "preparer": "site-publication-22b8a759f5e4dff01cad99b1c9677a81e1123ab6",
+        "reviewer": "site-review-rvlni9jbdRST5k4bEth7EcgZiwX-RkTTowqUN6dm1dM",
+        "source_sha256": "1f6b6ccf344bf2b15ef181ba2bc4301a67d73bb0a9b4a643e8c7f99b12855cbb",
+        "target_digest": "244bc96f5372e327810d80cdf55443d563798c093997d34188a74137d1c08821"
+      },
+      "source": {
+        "authors": [
+          "David Altizio"
+        ],
+        "locator": "Zeros of Stern polynomials in the complex plane, arXiv:2511.03847v1, Section 4.3, Remark 4, printed and PDF page 20. The sentence beginning “numerical evidence suggests”.",
+        "path": "README.md",
+        "prior_credit": "David Altizio stated the asymptotic prediction in 2025. Trureturing contributors formalized the unnormalized uniform lower bound recorded in 8E5C and the classification of lengths five, six, and seven recorded in 822D.",
+        "revision": "22b8a759f5e4dff01cad99b1c9677a81e1123ab6",
+        "sha256": "1f6b6ccf344bf2b15ef181ba2bc4301a67d73bb0a9b4a643e8c7f99b12855cbb"
+      },
+      "state": "ready",
+      "target_digest": "244bc96f5372e327810d80cdf55443d563798c093997d34188a74137d1c08821"
     }
   }
 }
