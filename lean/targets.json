@@ -9,5 +9,33 @@
   "harness_revision": "4b61356bc65d05ed90cee2f342db5cae1e8c2381",
   "repository": "lean4human/L4H-20261218-070320-C6D1-AltizioNormalizedGeometricSumMinimumLimit",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "state": "preparing",
+      "target_digest": "244bc96f5372e327810d80cdf55443d563798c093997d34188a74137d1c08821",
+      "source": {
+        "revision": "bbbfb4d60b4d39fa1877e14ba114d1abb7bbb33e",
+        "path": "README.md",
+        "sha256": "51229e46980e50d7377baa62ccc175775debca50bcb2715b786a92bd093bfa0a",
+        "authors": [
+          "David Altizio"
+        ],
+        "locator": "Zeros of Stern polynomials in the complex plane, arXiv:2511.03847v1, Section 4.3, Remark 4, printed and PDF page 20. The sentence beginning “numerical evidence suggests”.",
+        "prior_credit": "David Altizio stated the asymptotic prediction in 2025. Trureturing contributors formalized the unnormalized uniform lower bound recorded in 8E5C and the classification of lengths five, six, and seven recorded in 822D."
+      },
+      "reading": {
+        "en": {
+          "statement": "Prove that the minimum of the modulus of the normalized sum converges to $2\\pi$ as $n$ tends to infinity through the positive integers.\n\n$$\n\\lim_{n\\to\\infty}\\min_{z\\in\\mathcal{B}}\\left|\\frac{G_n(z)}{z}\\right|=2\\pi.\n$$",
+          "title": "Altizio’s limit for the minimum normalized geometric sum on a disk",
+          "value": "The target fixes the limiting minimum of the modulus of the normalized sum on the whole closed disk. A proof must control the minimum from below and produce values on the disk approaching the same constant."
+        },
+        "zh": {
+          "statement": "证明当 $n$ 遍历正整数趋向无穷时，归一化几何和的模长在闭圆盘上的最小值趋于 $2\\pi$。\n\n$$\n\\lim_{n\\to\\infty}\\min_{z\\in\\mathcal{B}}\\left|\\frac{G_n(z)}{z}\\right|=2\\pi.\n$$",
+          "title": "Altizio 关于闭圆盘上归一化几何和模长的最小值极限",
+          "value": "该命题确定了整个闭圆盘上归一化几何和模长的最小值极限。证明需要给出最小值的渐近下界，并在圆盘上找到使模长趋于同一常数的取点。"
+        }
+      }
+    }
+  }
 }
